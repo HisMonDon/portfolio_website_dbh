@@ -1,4 +1,4 @@
-import { PROJECTS as STORIES } from '../data/projects'
+import { STORIES } from './stories'
 
 const shot = (name: string) => new URL(`../assets/portfolio-source/project_images/${name}`, import.meta.url).href
 
@@ -21,8 +21,6 @@ export interface Project {
   story: { title: string; body: string }[]
 }
 
-const story = (id: string, count: number) => STORIES.find((p) => p.id === id)?.story?.slice(0, count) ?? []
-
 export const clip = (id: string) => ({ video: new URL(`./clips/${id}.mp4`, import.meta.url).href, poster: new URL(`./clips/${id}.jpg`, import.meta.url).href })
 
 export const PROJECTS: Project[] = [
@@ -40,7 +38,7 @@ export const PROJECTS: Project[] = [
       { src: shot('vera_project_1.png'), alt: 'Vera’s home page with recently watched physics videos' },
       { src: shot('vera_project_4.png'), alt: 'A Vera lesson on fluid statics, working out the buoyant force by hand' },
     ],
-    story: story('vera', 4),
+    story: STORIES.vera,
   },
   {
     id: 'ariadne',
@@ -71,7 +69,7 @@ export const PROJECTS: Project[] = [
       { src: new URL('./distill-after.jpg', import.meta.url).href, alt: 'A Wikipedia article with larger text and its sidebar blurred away by Distill' },
       { src: new URL('./distill-before.jpg', import.meta.url).href, alt: 'The same article before Distill' },
     ],
-    story: story('distill', 3),
+    story: STORIES.distill,
   },
   {
     id: 'chaos',
@@ -86,7 +84,7 @@ export const PROJECTS: Project[] = [
       { src: shot('chaos_roll_1.png'), alt: 'Chaos Roll, a human lane on the left racing a bot lane on the right' },
       { src: shot('chaos_roll_2.png'), alt: 'How a weapon is generated, checked and corrected before it enters the game' },
     ],
-    story: story('chaos-roll', 4),
+    story: STORIES.chaos,
   },
   {
     id: 'ball',
@@ -115,6 +113,6 @@ export const PROJECTS: Project[] = [
       { src: shot('pocketpilot1.png'), alt: 'Pocket Pilot showing the items it read from a receipt' },
       { src: shot('pocketpilot2.png'), alt: 'A month of spending in Pocket Pilot' },
     ],
-    story: story('pocket-pilot', 3),
+    story: STORIES.pocket,
   },
 ]
