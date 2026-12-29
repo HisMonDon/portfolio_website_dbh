@@ -1,3 +1,4 @@
+import { beach } from './beach'
 import { PROJECTS, clip, type Project } from './content'
 import { drop } from './drop'
 import { waterline } from './lines'
@@ -55,6 +56,13 @@ $('theme').addEventListener('click', () => {
   paint()
 })
 paint()
+
+// The intro. The page's head decides whether there is one, so that nothing shows before it.
+
+if (root.dataset.intro) {
+  if (seas[0]) beach($<HTMLCanvasElement>('sea'), seas[0], [...document.querySelectorAll<HTMLElement>('header, #about, #experience, .theme'), ...(phone.matches ? document.querySelectorAll<HTMLElement>('.tank, nav') : document.querySelectorAll<HTMLElement>('aside'))])
+  else delete root.dataset.intro
+}
 
 // Where you are on the page
 
@@ -126,7 +134,7 @@ player.addEventListener('click', (event) => { if (event.target === player) playe
 $('wall').append(...PROJECTS.map((p) => {
   const { video, poster } = clip(p.id)
   const film = el('video', { src: video, poster, muted: true, loop: true, playsInline: true, preload: 'none' })
-  const frame = el('button', { type: 'button', className: 'film' }, film, ...(p.placeholder ? [el('span', { textContent: 'Placeholder video' })] : []))
+  const frame = el('button', { type: 'button', className: 'film' }, film)
   frame.setAttribute('aria-label', `Watch ${p.name}`)
   const details = el('button', { type: 'button', textContent: p.story.length ? 'How I built it' : 'More pictures' })
   for (const b of [frame, details]) b.addEventListener('click', () => open(p))

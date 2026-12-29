@@ -1,0 +1,3 @@
+Contact: mailto:chenyulu.dev@gmail.com
+Expires: 2027-12-29T00:00:00Z
+Canonical: https://chenyu.lu/security.txt

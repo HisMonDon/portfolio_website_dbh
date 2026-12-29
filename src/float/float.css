@@ -112,6 +112,12 @@ nav a:hover, nav a[aria-current] { color: var(--ink); }
 }
 .shore { position: relative; display: block; top: auto; margin-top: -60px; height: min(420px, 50svh); -webkit-mask-image: none; mask-image: none; }
 
+/* While the intro plays, the sea has the whole window and the page waits under it. */
+.sea.whole { position: fixed; inset: 0; width: 100%; height: 100%; -webkit-mask-image: none; mask-image: none; }
+[data-intro='waiting'] :is(main, aside > *, .theme), [data-intro='playing'] :is(main, aside > *, .theme) { opacity: 0; pointer-events: none; }
+[data-intro='waiting'] .sea { opacity: 0; }
+[data-intro='waiting'] aside, [data-intro='playing'] aside { border-color: transparent; }
+
 main { margin-right: calc(var(--lead) + var(--rail)); padding: calc(var(--sea) * 0.43) var(--pad) 0; }
 header, section { max-width: 1180px; margin-inline: auto; }
 h1 { font-size: clamp(64px, 11vw, 176px); line-height: 0.95; letter-spacing: -0.045em; margin-left: -0.055em; }
@@ -155,7 +161,6 @@ h3 { font-size: 20px; line-height: 1.35; }
 .project:nth-child(even) { position: relative; top: var(--drop); }
 .film { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #000; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.film span { position: absolute; z-index: 1; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 3px; font-size: 15px; color: var(--ink); background: var(--ground); }
 .project h3 { margin-top: 20px; font-size: 30px; font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; }
 .result { margin-top: 4px; font-size: 16px; color: var(--soft); }
 .project h3 ~ p:not(.result, .links) { margin-top: 12px; }

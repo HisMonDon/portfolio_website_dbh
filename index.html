@@ -10,8 +10,19 @@
     <meta property="og:title" content="chenyu lu" />
     <meta property="og:description" content="floating in thoughts" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://chenyu.lu/" />
+    <meta name="theme-color" content="#101516" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f6f6" media="(prefers-color-scheme: light)" />
     <script>
       document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+      // The intro plays once a visit, and again at chenyu.lu/?intro.
+      if (location.search === '?intro' || !(sessionStorage.getItem('intro') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.dataset.intro = 'waiting'
+        sessionStorage.setItem('intro', 'seen')
+        setTimeout(() => { if (document.documentElement.dataset.intro === 'waiting') delete document.documentElement.dataset.intro }, 4000)
+      }
     </script>
     <link rel="stylesheet" href="/src/float/float.css" />
     <script type="application/ld+json">
@@ -102,7 +113,7 @@
         <div class="about">
           <div>
             <p>Hey, most people call me Eric. I go to St. Robert in Thornhill, where I run the physics club and built <a href="https://veraphysics.com/about">Vera</a>, the site we learn from.</p>
-            <p>I’m currently interested in computer science, software, AI and machine learning.</p>
+            <p>I’m currently interested in software engineering, computer science, AI and machine learning.</p>
             <p>Outside of academics, I like to:</p>
             <ul>
               <li>swim (OFSAA qualified 2026!)</li>
