@@ -1,28 +1,23 @@
 <!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chenyu Lu | Portfolio</title>
-  <meta name="description"
-    content="Chenyu (Eric) Lu is a student and developer who builds full-stack apps, games, and hackathon projects, including Vera, Distill, Chaos Roll, and Pocket Pilot. Portfolio featuring projects, technical skills, and a face-tracking avatar." />
-  <!--
-      This site's UI is a client-rendered React app, so a crawler that does not execute
-      JavaScript would otherwise only see an empty #root div. The block below mirrors the
-      page's real content in plain, semantic HTML purely for that audience (search indexers,
-      AI crawlers, screen readers with scripting disabled). It is never shown to a JS-enabled
-      browser and has no effect on the app's rendered layout or styling.
-    -->
-  <script type="application/ld+json">
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>chenyu lu</title>
+    <meta name="description" content="Projects, research and contests by Chenyu Lu, a Grade 12 IB student in Thornhill, Ontario." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    </script>
+    <link rel="stylesheet" href="/src/float/float.css" />
+    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Chenyu Lu",
         "alternateName": ["Eric Lu", "HisMonDon"],
         "url": "https://chenyu.lu",
-        "email": "mailto:eric.luchenyu@gmail.com",
+        "email": "mailto:chenyulu.dev@gmail.com",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Markham",
@@ -64,281 +59,128 @@
         }
       }
     </script>
-</head>
+  </head>
+  <body>
+    <canvas class="sea" id="sea" aria-hidden="true"></canvas>
+    <button type="button" class="theme" id="theme" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12a8.5 8.5 0 0 0 17 0c-2.8-1.7-5.7 1.7-8.5 0s-5.7-1.7-8.5 0" /></svg>
+    </button>
 
-<body>
-  <div id="root"></div>
-  <noscript>
+    <aside>
+      <div class="tank">
+        <canvas id="water" role="img" aria-label="A red ball floating in a block of water"></canvas>
+        <button type="button" id="push">push the ball under</button>
+      </div>
+      <nav id="nav" aria-label="Sections">
+        <i id="marker" aria-hidden="true"></i>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contests">Contests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </aside>
+
     <main>
-      <h1>Chenyu Lu (Eric Lu) — Portfolio</h1>
-      <p>
-        Hi, my name is Chenyu Lu, but I also go by Eric. I'm a student and developer who
-        enjoys turning technical ideas into projects that people can actually use. This
-        portfolio includes an interactive face-tracking avatar that answers questions
-        about my work, experiences, and interests, along with sections for my projects,
-        technical skills, resume, and contact info.
-      </p>
-
-      <h2>Projects</h2>
-
-      <article>
-        <h3>Vera</h3>
-        <p>1,000+ visitors in 30 days.</p>
-        <p>
-          A cross-platform learning platform for my school's Physics Club, with student-made
-          tutorials, authentication, and saved video progress. Built with Flutter, Firebase,
-          REST API, Cloudflare.
+      <header>
+        <h1>Chenyu Lu</h1>
+        <p class="who">Grade 12 IB student in Ontario interested in software engineering</p>
+        <p class="links">
+          <a href="https://github.com/HisMonDon">GitHub</a>
+          <a href="https://linkedin.com/in/chenyulu">LinkedIn</a>
+          <a href="/eric-chen-resume-2026.pdf">Résumé</a>
+          <a href="mailto:chenyulu.dev@gmail.com">Email</a>
         </p>
-        <p>
-          <a href="https://veraphysics.com/about">View Live Demo ↗</a> ·
-          <a href="https://github.com/HisMonDon/Vera">View on GitHub</a>
-        </p>
-        <h4>Technical challenges</h4>
+      </header>
+
+      <section id="about">
+        <div class="heading"><h2>About</h2><canvas aria-hidden="true"></canvas></div>
+        <div class="about">
+          <div>
+            <p>Hey, most people call me Eric. I go to St. Robert in Thornhill, where I run the physics club and built <a href="https://veraphysics.com/about">Vera</a>, the site we learn from.</p>
+            <p>I’m currently interested in computer science, software, AI and machine learning.</p>
+            <p>Outside of academics, I like to:</p>
+            <ul>
+              <li>swim (OFSAA qualified 2026!)</li>
+              <li>ski ∩ snowboard</li>
+              <li>listen to music</li>
+              <li>play Roblox with friends</li>
+            </ul>
+            <p>I also help run La Silhouette, my school’s French writing club.</p>
+          </div>
+          <div class="photo" id="photo"><img src="/src/float/eric.jpg" alt="Eric standing in front of the Eiffel Tower" width="643" height="426" /></div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="heading"><h2>Experience</h2><canvas aria-hidden="true"></canvas></div>
+        <article>
+          <h3>University research</h3>
+          <p class="role">Recognizing human actions</p>
+          <p class="when">March 2026 - Present</p>
+          <p class="what">I reproduced three models that recognize what a person is doing from how their skeleton moves: <span class="cased">SkateFormer</span>, <span class="cased">HD-GCN</span> and <span class="cased">DeGCN</span>. Fusing their learned features raised accuracy by over three percentage points.</p>
+        </article>
+        <article>
+          <h3>St. Robert Physics Club</h3>
+          <p class="role">President</p>
+          <p class="when">September 2025 - Present</p>
+          <p class="what">I coordinate executives, run experiments, and help students prepare for contests. Increased regular attendance from 4 to 30+ students.</p>
+        </article>
+        <article>
+          <h3>St. Robert STEAM ICAC Chapter</h3>
+          <p class="role">Co-president</p>
+          <p class="when">2025 - Present</p>
+          <p class="what">I train students in problem solving and innovation for the Ontario STEAM ICAC competition.</p>
+        </article>
+        <article>
+          <h3>Ski Lakeridge</h3>
+          <p class="role">Ski instructor</p>
+          <p class="when">January 2025 - March 2026</p>
+          <p class="what">I taught people between the ages of 4 and 50. I am certified at CSIA Level 2 in skiing and CASI Level 1 in snowboarding.</p>
+        </article>
+        <article>
+          <h3>Spirit of Math</h3>
+          <p class="role">Assistant teacher</p>
+          <p class="when">September 2023 - July 2026</p>
+          <p class="what">I worked one on one with students in Grades 8 to 10 on how to approach a problem.</p>
+        </article>
+      </section>
+
+      <section id="projects">
+        <div class="heading"><h2>Projects</h2><canvas aria-hidden="true"></canvas></div>
+        <div class="wall" id="wall"></div>
+      </section>
+
+      <section id="contests">
+        <div class="heading"><h2>Contests</h2><canvas aria-hidden="true"></canvas></div>
         <ul>
-          <li>
-            Problem: existing physics resources did not match the specific course structure
-            students needed. Approach: built a single, curriculum-aligned platform by working
-            directly with the physics department head to organize lessons by course and topic.
-          </li>
-          <li>
-            Problem: the original video playback package could not reliably play Vera's WebM
-            lesson videos. Approach: traced the failure to the media layer specifically and
-            replaced it with Chewie on top of Flutter's video_player package.
-          </li>
-          <li>
-            Problem: content needed authentication and per-user saved progress without a
-            dedicated backend team. Approach: used Firebase for accounts, content storage, and
-            saved video progress.
-          </li>
+          <li><strong>Third in Canada</strong><span>Canadian Young Physicists’ Tournament, silver medal</span><time>March 2025</time></li>
+          <li><strong>17th in Ontario</strong><span>OAPT Grade 11 Physics Contest</span><time>May 2026</time></li>
+          <li><strong>Result pending</strong><span>Canadian Senior Mathematics Contest, scored 47/60</span><time>November 2026</time></li>
+          <li><strong>Top 6.9%</strong><span>Euclid Mathematics Contest, scored 79/100, with distinction</span><time>April 2026</time></li>
+          <li><strong>Top 25%</strong><span>Canadian Computing Competition, Senior, with distinction</span><time>February 2026</time></li>
+          <li><strong>Four 5s</strong><span>AP Calculus BC, Physics 1, Chemistry and Computer Science A</span><time>2025 and 2026</time></li>
         </ul>
-      </article>
+      </section>
 
-      <article>
-        <h3>Distill</h3>
-        <p>1st Place, NGN Hacks 2026.</p>
-        <p>
-          A Chrome extension that simplifies cluttered webpages by hiding ads, navigation
-          clutter, and autoplay media, personalized through eye-tracking calibration. Built
-          with React, Vite, TensorFlow, MediaPipe, FastAPI, Python, Qwen2.5-7B-Instruct.
+      <section id="contact">
+        <div class="heading"><h2>Contact</h2><canvas aria-hidden="true"></canvas></div>
+        <a class="mail" href="mailto:chenyulu.dev@gmail.com">chenyulu.dev@gmail.com</a>
+        <p class="links">
+          <a href="https://github.com/HisMonDon">GitHub</a>
+          <a href="https://linkedin.com/in/chenyulu">LinkedIn</a>
+          <a href="/eric-chen-resume-2026.pdf">Résumé</a>
         </p>
-        <h4>Technical challenges</h4>
-        <ul>
-          <li>
-            Problem: automatically hiding page clutter risks hiding something the page actually
-            needs, like a consent banner or a password field. Approach: deterministic safety
-            flags sit above the classifier and are never overridden by the model.
-          </li>
-          <li>
-            Problem: a single fixed rule for what counts as clutter does not fit every reader.
-            Approach: an eye-tracking calibration pass built with MediaPipe and TensorFlow
-            learns what a specific user actually looks at, and simplification is tuned to that
-            person.
-          </li>
-          <li>
-            Problem: classifying page elements accurately needed more judgment than simple
-            heuristics alone. Approach: combined rule-based heuristics with LLM analysis from a
-            Qwen2.5-7B-Instruct model served through a FastAPI backend.
-          </li>
-        </ul>
-      </article>
-
-      <article>
-        <h3>Chaos Roll</h3>
-        <p>1st Place, Hack the Valley Hack Day.</p>
-        <p>
-          A wave-survival game where Gemini generates playable abilities and enemy waves in
-          real time. The challenge was not calling an LLM, it was making unpredictable model
-          output safe enough to drive a live game. Built with React, TypeScript, Gemini API.
-        </p>
-        <h4>Technical challenges</h4>
-        <ul>
-          <li>
-            Problem: Gemini occasionally returned malformed or semantically invalid ability and
-            enemy definitions. Approach: every response is checked against an expected schema
-            before it is allowed anywhere near game state.
-          </li>
-          <li>
-            Problem: even schema-valid responses could still break game balance. Approach:
-            every numeric value is clamped to a wave-scaled power curve, so nothing generated
-            can exceed what the game can safely handle.
-          </li>
-          <li>
-            Problem: a malformed or unsafe candidate needed a fallback that did not break the
-            wave. Approach: invalid candidates are rejected and the match falls back to
-            deterministic assets instead of executing untrusted output.
-          </li>
-          <li>
-            Problem: generation could not be allowed to freeze the match while waiting on the
-            model. Approach: ability and enemy generation runs asynchronously against a shared
-            match clock.
-          </li>
-        </ul>
-        <h4>Technical deep dive</h4>
-        <p>
-          Why not trust Gemini's output directly? Gemini can return syntactically valid JSON
-          that is still unsafe for the game, so generation was treated as untrusted input from
-          the start, the same way any external API response would be.
-        </p>
-        <p>
-          What would I change with another week? I would add an automated revision step that
-          sends invalid responses back to the model with the specific validation error, instead
-          of only discarding them.
-        </p>
-      </article>
-
-      <article>
-        <h3>Face-Tracking Avatar</h3>
-        <p>
-          A browser-based 3D avatar that replays recorded facial expressions, head movement,
-          and speech through a conversational portfolio interface. Built with MediaPipe,
-          Three.js, React, TypeScript.
-        </p>
-        <h4>Technical challenges</h4>
-        <ul>
-          <li>
-            Problem: raw MediaPipe blendshape scores do not map cleanly onto a 3D model's
-            resting expression. Approach: ran a neutral calibration pass to compensate for the
-            performer's resting expression before applying scores to the avatar mesh.
-          </li>
-          <li>
-            Problem: recording and rendering frame rates do not match, which would otherwise
-            cause visible stuttering. Approach: interpolated between recorded frames at
-            playback time so the result stays stable.
-          </li>
-          <li>
-            Problem: a recorded conversational avatar needed to feel intentional even when
-            audio is muted or the browser cannot render WebGL. Approach: wrapped the system in
-            dialogue logic, synchronized transcript timing, skip behavior, and loading
-            fallbacks.
-          </li>
-        </ul>
-      </article>
-
-      <article>
-        <h3>Pocket Pilot</h3>
-        <p>
-          A mobile app that analyzes receipts and turns them into useful insights about
-          personal spending habits. Built with React Native, Firebase, Gemini API, Cloudinary.
-        </p>
-        <h4>Technical challenges</h4>
-        <ul>
-          <li>
-            Problem: receipt photos vary wildly in lighting, layout, and merchant formatting.
-            Approach: Gemini interprets receipt content into structured spending information,
-            but the interface treats every generated result as reviewable rather than
-            unquestionably correct.
-          </li>
-          <li>
-            Problem: uploads, persistence, and AI-assisted analysis needed to stay independently
-            reasoned about. Approach: split responsibilities cleanly across React Native,
-            Cloudinary, Firestore, and Gemini.
-          </li>
-        </ul>
-      </article>
-
-      <h3>Other projects</h3>
-      <ul>
-        <li>
-          <strong>Portfolio Website (earlier version)</strong>: an earlier portfolio built
-          with Flutter Web to present my projects, skills, and experience through a
-          space-themed interface.
-        </li>
-        <li>
-          <strong>Integrals Buoyancy Simulator</strong>: a C++ physics simulator using
-          calculus and integrals to simulate a ball's net motion when dropped in a liquid
-          with a customizable density. Built with C++, SFML, CMake, GLSL.
-        </li>
-        <li>
-          <strong>Competitive Programming</strong>: solved problems on DMOJ, focusing on the
-          CCC contest, covering data structures, graph theory, and other algorithms. Achieved
-          distinction (top 25%) on CCC Senior 2026.
-        </li>
-        <li>
-          <strong>The Knight</strong>: a 2D adventure game with random world generation and a
-          battle and currency system, built with Python and Pygame as a Grade 11 Computer
-          Science CPT project.
-        </li>
-      </ul>
-
-      <h2>Technical Skills</h2>
-      <p>React, JavaScript, Flutter, Dart, C++, Python, Java, Git, SFML, VS Code.</p>
-
-      <h2>Resume</h2>
-      <p>
-        <a href="/eric-chen-resume-2026.pdf">Download the full resume (PDF)</a>
-      </p>
-
-      <h3>Education</h3>
-      <p>
-        St. Robert Catholic High School, Thornhill, ON — International Baccalaureate
-        Diploma &amp; OSSD (Sept 2023 – May 2027).
-      </p>
-
-      <h3>Achievements</h3>
-      <ul>
-        <li>OAPT — 17th in Ontario (May 2026)</li>
-        <li>CEMC Euclid — Distinction, Score of 79 (Apr 2026)</li>
-        <li>5 on AP Calculus BC, AP Physics 1, AP Chemistry, and AP Computer Science A (May 2025 – May 2026)</li>
-        <li>CCC Senior — Distinction (Feb 2026)</li>
-        <li>CEMC Canadian Senior Mathematics Contest (CSMC) — Distinction, Score of 44 (Nov 2025)</li>
-        <li>CaYPT — Silver Medalist, 3rd place in Canada (Mar 2025)</li>
-      </ul>
-
-      <h3>Experience</h3>
-      <ul>
-        <li>
-          <strong>NTU-60 Skeleton-Based Action Recognition Research</strong> (Mar 2026 – Present) —
-          Trained and evaluated deep-learning models to recognize human actions from
-          skeleton-motion data for Professor Lei Gao and Kai Liu from Wilfrid Laurier University.
-          Compared multiple graph-based architectures on the NTU RGB+D 60 dataset, tested
-          model-fusion methods, and wrote reports analyzing why weaker models reduced ensemble
-          accuracy.
-        </li>
-        <li>
-          <strong>Spirit of Math Assistant Teacher</strong> (Sep 2023 – Present) — Led
-          one-on-one sessions focusing on problem-solving strategies for students in Grades 8–10.
-        </li>
-        <li>
-          <strong>Ski Lakeridge Ski Instructor</strong> (Jan 2025 – Present) — Level 2 CSIA
-          Ski Instructor and Level 1 CASI Snowboard Instructor. Taught skiing techniques to
-          individuals ages 4–50 across varying skill levels.
-        </li>
-      </ul>
-
-      <h3>Activities</h3>
-      <ul>
-        <li>
-          <strong>St. Robert Physics Club Activity Coordinator</strong> (Sep 2025 – Present) —
-          Led physics lessons for 30+ students, designing and demonstrating experiments, and
-          mentored students for physics competitions. Incoming 2026–2027 school year president.
-        </li>
-        <li>
-          <strong>Waterloo Quantum School for Young Students</strong> (Jul 2026 – Aug 2026) —
-          Studying quantum superposition, entanglement, computing, and cryptography.
-        </li>
-        <li>
-          <strong>St. Robert La Silhouette Activity Coordinator</strong> (Jan 2025 – Present) —
-          Designed lesson plans for the French Article writing club; incoming 2026–2027 school
-          year vice-president.
-        </li>
-        <li>
-          <strong>St. Robert STEAM ICAC Trainer</strong> (Oct 2025 – May 2026) — Trained
-          students in problem-solving and innovation for the Ontario STEAM ICAC Competition.
-        </li>
-      </ul>
-
-      <h2>Contact</h2>
-      <ul>
-        <li>Email: <a href="mailto:eric.luchenyu@gmail.com">eric.luchenyu@gmail.com</a></li>
-        <li>GitHub: <a href="https://github.com/HisMonDon">github.com/HisMonDon</a></li>
-        <li>LinkedIn: <a href="https://linkedin.com/in/chenyulu">linkedin.com/in/chenyulu</a></li>
-      </ul>
+      </section>
     </main>
-  </noscript>
-  <script type="module" src="/src/main.tsx"></script>
-  <!-- Cloudflare Web Analytics -->
+    <dialog class="player" id="player" aria-labelledby="player-name">
+      <button type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+      <div id="playing"></div>
+    </dialog>
+    <canvas class="sea shore" id="shore" aria-hidden="true"></canvas>
+    <script type="module" src="/src/float/main.ts"></script>
+    <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon='{"token": "9de8343e02a54e009491108d1655b35b"}'></script>
-</body>
-
+  </body>
 </html>
