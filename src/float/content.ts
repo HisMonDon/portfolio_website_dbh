@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'chaos',
     name: 'Chaos Roll',
-    result: 'First place, Hack the Valley Hack Day',
+    result: 'First place, Hack the Valley Hack Day 2026',
     blurb: 'A survival game where an AI invents your weapons while you play. I built the core engine and combat system, and owned the frontend and backend.',
     tools: 'React, TypeScript, Gemini',
     links: [{ text: 'Devpost', href: 'https://devpost.com/software/live-forge' }, { text: 'Code', href: 'https://github.com/HisMonDon/htv_hack_day' }],

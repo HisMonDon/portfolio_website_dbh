@@ -60,7 +60,7 @@ paint()
 // The intro. The page's head decides whether there is one, so that nothing shows before it.
 
 if (root.dataset.intro) {
-  if (seas[0]) beach($<HTMLCanvasElement>('sea'), seas[0], [...document.querySelectorAll<HTMLElement>('header, #about, #experience, .theme'), ...(phone.matches ? document.querySelectorAll<HTMLElement>('.tank, nav') : document.querySelectorAll<HTMLElement>('aside'))])
+  if (seas[0]) beach($<HTMLCanvasElement>('sea'), seas[0], [...document.querySelectorAll<HTMLElement>('header > *, #about .heading, .about > *, #experience, aside > *, .theme')])
   else delete root.dataset.intro
 }
 

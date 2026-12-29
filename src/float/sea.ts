@@ -12,7 +12,7 @@ const LENS = 1.6
 const EYE = 1.5
 const HORIZON = 0.74
 /** How many places across the screen the edge of the water is worked out at. */
-export const EDGE = 48
+export const EDGE = 64
 
 /** One moment of the intro: where the camera is, how far up the sand the water has come and how much of a sea it is yet. */
 export interface Shot {
@@ -24,6 +24,8 @@ export interface Shot {
   first: number
   /** 0 is a beach, 1 is the sea at the top of the page. */
   sea: number
+  /** 0 is full of foam and dots, 1 is as calm as the page. */
+  calm: number
   /** Where the water ends and the furthest it has been, from 0 at the top of the box to 1 at the bottom. */
   edge: Float32Array
   mark: Float32Array
@@ -48,12 +50,22 @@ uniform vec3 uView; // the eye, the horizon and the first row of dots
 uniform vec4 uBeach; // the shore, the beat of the waves, the surge and the light
 uniform vec3 uGrain; // whether these dots are sand, the dry sand and what the water leaves behind
 uniform vec2 uRail; // where the rail begins and how much of it is there
+uniform float uCalm; // how far the foam and the crowd have gone, which takes longer than the view does
 uniform float uSea, uMask, uCrowd; // the crowd is how many dots the sea keeps once the intro is over
 uniform float uEdge[${EDGE}], uMark[${EDGE}];
 out float glow;
 out float seen;
 out float sand;
+out float soft;
+out float wide; // how wide the dot is, when it is drawn with a soft edge
 
+// Dots this small jump from pixel to pixel as they move. A little room around each lets its edge fall between them.
+void soften(float much) {
+  wide = 0.;
+  if (much <= 0.) return;
+  wide = gl_PointSize * 1.12;
+  gl_PointSize = mix(gl_PointSize, wide + 1.6, much);
+}
 vec2 lean(vec2 p) { float a = fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453) * 6.2832; return vec2(cos(a), sin(a)); }
 float noise(vec2 p) {
   p = mat2(.8, .6, -.6, .8) * p;
@@ -90,6 +102,8 @@ void grain() {
   sand = 1. - wet * .55;
   gl_Position = vec4(at * uBox.xy + uBox.zw, 0., 1.);
   gl_PointSize = uDots * mix(.95, 1.7, v) * mix(.7, 1.2, seed.z);
+  soft = 1.;
+  soften(1.);
 }
 
 float height(vec2 p) {
@@ -131,7 +145,7 @@ void main() {
     // Breakers: straight lines of waves that grow, bunch up and break as they reach the shore.
     float out_ = z - ${LENS} * uView.x / (uView.y - 1. + 2. * uBeach.x);
     float a = -(out_ * 2.1 + uBeach.y + .55 * sin(p.x * .42 + 1.) + .3 * sin(p.x * 1.15 + 2.));
-    float form = smoothstep(-.4, 1.4, out_);
+    float form = smoothstep(-.6, 1.6, out_ + (noise(vec2(p.x * .9, 4.)) - .5) * 2.4);
     float tall = .36 * form * exp(-max(out_, 0.) * .09);
     float behind = reach - down;
     float lace = net(vec2(p.x * 1.5, behind * 5.5 + uBeach.y * .12));
@@ -141,7 +155,7 @@ void main() {
          + smoothstep(.13, 0., behind) * (.55 + .5 * patches)
          + lace * (1. - form * .8) * smoothstep(.15, .6, patches + uBeach.z * .5) * mix(.8, 1.1, uBeach.z);
     vec3 breaker = vec3(0., sin(a), -cos(a) * (.35 + .5 * fract(seed.z * 37.7))) * tall;
-    breaker.y += uBeach.z * .6 * exp(-pow((behind - .2) / .15, 2.));
+    breaker.y += uBeach.z * .34 * exp(-pow((behind - .3) / .24, 2.));
     w = mix(breaker, w, uSea);
   }
   float ring = height(p + w.xz) * uSea;
@@ -156,11 +170,18 @@ void main() {
   if (seed.z > .985) { gl_PointSize *= 1.9; seen = max(seen, far * .75); } // a few drops nearer the light
   if (uSea < 1.) {
     foam = clamp(foam, 0., 1.);
-    glow = mix(clamp(.2 + w.y * 1.1 + foam, 0., 1.), glow, uSea);
-    seen = mix(mix(.26, 1., clamp(foam + w.y * .8, 0., 1.)) * (.4 + .6 * seed.z), seen, uSea);
-    gl_PointSize *= mix(1. + foam * .5, 1., uSea);
+    glow = mix(clamp(.2 + w.y * 1.1 + foam, 0., 1.), glow, uCalm);
+    seen = mix(mix(.26, 1., clamp(foam + w.y * .8, 0., 1.)) * (.4 + .6 * seed.z), seen, uCalm);
+    gl_PointSize *= mix(1. + foam * .5, 1., uCalm);
   }
-  if (float(gl_VertexID) >= uCrowd) seen *= 1. - smoothstep(.25, .95, uSea);
+  soft = uSea < 1. ? 1. - uCalm : 0.;
+  soften(soft);
+  if (float(gl_VertexID) >= uCrowd) {
+    // Each one goes in its own time, so the water thins out instead of dimming. Many go early and few go late,
+    // which looks even, because the eye judges how much of the light has gone and not how many dots.
+    float turn = (1. - log(1. + 2.4 * fract(float(gl_VertexID) * .6180339)) / 1.2238) * .66;
+    seen *= 1. - smoothstep(turn, turn + .34, uCalm);
+  }
   // The page fades the bottom of the sea out and stops it at the rail. This does the same until the page can.
   float fade = clamp((gl_Position.y + 1.) / .8, 0., 1.);
   seen *= mix(1., fade, uMask) * uBeach.w;
@@ -173,10 +194,17 @@ uniform float uDay;
 in float glow;
 in float seen;
 in float sand;
+in float soft;
+in float wide;
 out vec4 color;
 void main() {
   float r = length(gl_PointCoord - .5);
-  float a = smoothstep(.5, .3, r) * seen;
+  float a = smoothstep(.5, .3, r);
+  if (soft > 0.) {
+    float across = mix(wide / 1.12, wide + 1.6, soft);
+    a = mix(a, clamp((wide * .5 - r * across) / 1.1 + .5, 0., 1.) * min(1., wide * .8), soft);
+  }
+  a *= seen;
   vec3 night = mix(vec3(.16, .5, .68), vec3(.8, .96, 1.), glow * glow);
   vec3 day = mix(vec3(.36, .62, .7), vec3(.0, .28, .4), glow);
   vec3 grain = mix(mix(vec3(.6, .52, .42), vec3(.98, .95, .9), glow), mix(vec3(.72, .58, .4), vec3(.5, .4, .3), glow), uDay);
@@ -204,7 +232,7 @@ export function sea(canvas: HTMLCanvasElement) {
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   const at = (name: string) => gl.getUniformLocation(program, name)
-  const u = { time: at('uTime'), aspect: at('uAspect'), dots: at('uDots'), day: at('uDay'), box: at('uBox'), view: at('uView'), beach: at('uBeach'), grain: at('uGrain'), sea: at('uSea'), mask: at('uMask'), rail: at('uRail'), crowd: at('uCrowd'), edge: at('uEdge'), mark: at('uMark') }
+  const u = { time: at('uTime'), aspect: at('uAspect'), dots: at('uDots'), day: at('uDay'), box: at('uBox'), view: at('uView'), beach: at('uBeach'), grain: at('uGrain'), sea: at('uSea'), calm: at('uCalm'), mask: at('uMask'), rail: at('uRail'), crowd: at('uCrowd'), edge: at('uEdge'), mark: at('uMark') }
 
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   const water = new Ripples(COLS, ROWS, 0.2, 0.985)
@@ -236,6 +264,7 @@ export function sea(canvas: HTMLCanvasElement) {
       gl!.uniform3f(u.view, eye, horizon, first)
       gl!.uniform4f(u.beach, shot.shore, shot.beat, shot.surge, shot.show)
       gl!.uniform1f(u.sea, Math.min(0.9999, shot.sea))
+      gl!.uniform1f(u.calm, shot.calm)
       gl!.uniform1f(u.mask, shot.sea)
       gl!.uniform2f(u.rail, (shot.right / wide) * 2 - 1, shot.rail)
       gl!.uniform1fv(u.edge, shot.edge)
@@ -249,6 +278,7 @@ export function sea(canvas: HTMLCanvasElement) {
       gl!.uniform3f(u.view, EYE, HORIZON, 0.16)
       gl!.uniform4f(u.beach, 0, 0, 0, 1)
       gl!.uniform1f(u.sea, 1)
+      gl!.uniform1f(u.calm, 1)
       gl!.uniform1f(u.mask, 0)
       gl!.uniform2f(u.rail, 9, 0)
     }
@@ -293,9 +323,9 @@ export function sea(canvas: HTMLCanvasElement) {
   /** Touches the water at a place on the canvas, given from 0 to 1 across and down. */
   function touch(across: number, down: number, force: number) {
     const below = HORIZON - (1 - down * 2)
-    if (below < 0.17 || still.matches || shot) return
+    if (below < 0.17 || still.matches || (shot && shot.sea < 0.999)) return
     const z = (LENS * EYE) / below
-    const x = ((across * 2 - 1) * aspect * z) / LENS
+    const x = ((across * 2 - 1) * (shot ? shot.box.w / shot.box.h : aspect) * z) / LENS
     water.poke((x / WIDE + 0.5) * COLS, ((z - 1) / DEEP) * ROWS, 1.6 + z * 0.12, force)
   }
 
@@ -304,9 +334,10 @@ export function sea(canvas: HTMLCanvasElement) {
     const moved = Math.hypot(event.clientX - last.x, event.clientY - last.y)
     last = { x: event.clientX, y: event.clientY }
     if (!visible) return
-    const box = canvas.getBoundingClientRect()
-    const across = (event.clientX - box.left) / box.width
-    const down = (event.clientY - box.top) / box.height
+    const { x, y, width, height } = canvas.getBoundingClientRect()
+    const box = shot?.box ?? { x, y, w: width, h: height }
+    const across = (event.clientX - box.x) / box.w
+    const down = (event.clientY - box.y) / box.h
     if (across > 0 && across < 1 && down > 0 && down < 1) touch(across, down, Math.min(0.1, moved * 0.004))
   }, { passive: true })
 

@@ -117,6 +117,7 @@ nav a:hover, nav a[aria-current] { color: var(--ink); }
 [data-intro='waiting'] :is(main, aside > *, .theme), [data-intro='playing'] :is(main, aside > *, .theme) { opacity: 0; pointer-events: none; }
 [data-intro='waiting'] .sea { opacity: 0; }
 [data-intro='waiting'] aside, [data-intro='playing'] aside { border-color: transparent; }
+[data-intro='leaving'] aside { transition: border-color 1.8s; }
 
 main { margin-right: calc(var(--lead) + var(--rail)); padding: calc(var(--sea) * 0.43) var(--pad) 0; }
 header, section { max-width: 1180px; margin-inline: auto; }
