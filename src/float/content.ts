@@ -1,4 +1,4 @@
-import { STORIES } from './stories'
+import { STORIES } from './stories.ts'
 
 const shot = (name: string) => new URL(`../assets/portfolio-source/project_images/${name}`, import.meta.url).href
 

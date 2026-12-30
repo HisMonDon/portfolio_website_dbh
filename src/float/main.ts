@@ -138,7 +138,7 @@ player.addEventListener('close', () => {
 $('close').addEventListener('click', () => player.close())
 player.addEventListener('click', (event) => { if (event.target === player) player.close() })
 
-$('wall').append(...PROJECTS.map((p) => {
+$('wall').replaceChildren(...PROJECTS.map((p) => {
   const { video, poster } = clip(p.id)
   const film = el('video', { src: video, poster, muted: true, loop: true, playsInline: true, preload: 'none' })
   const frame = el('button', { type: 'button', className: 'film' }, film)
