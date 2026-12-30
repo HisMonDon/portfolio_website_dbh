@@ -9,6 +9,7 @@ The site is a single page: https://chenyu.lu/
 - University research, skeleton-based action recognition (March 2026 - present): reproduced three models that recognize what a person is doing from how their skeleton moves (SkateFormer, HD-GCN and DeGCN). Fusing their learned features raised accuracy by over three percentage points.
 - St. Robert Physics Club, president (September 2025 - present): regular attendance grew from 4 to 30+ students.
 - St. Robert STEAM ICAC Chapter, co-president (2025 - present): trains students for the Ontario STEAM ICAC competition.
+- Quantum School for Young Students (QSYS), fellow, University of Waterloo (July 2026 - August 2026): studied superposition, entanglement, quantum computing and cryptography through lectures, problem solving and discussions with quantum researchers.
 - Ski Lakeridge, ski instructor (January 2025 - March 2026): certified at CSIA Level 2 in skiing and CASI Level 1 in snowboarding.
 - Spirit of Math, assistant teacher (September 2023 - July 2026): worked one on one with students in Grades 6 to 10, assisted in class and managed the classroom environment.
 
