@@ -17,7 +17,7 @@ const projects = (): Plugin => ({
             <h3>${escape(p.name)}</h3>${p.result ? `
             <p class="result">${escape(p.result)}</p>` : ''}
             <p>${escape(p.blurb)}</p>
-            <p class="links">${p.links.map((l) => `<a href="${escape(l.href)}">${escape(l.text)}</a>`).join(' ')}</p>
+            <p class="links">${p.links.map((l) => `<a href="${escape(l.href)}" target="_blank" rel="noopener">${escape(l.text)}</a>`).join(' ')}</p>
           </div>`).join('') + '\n        '),
   },
 })

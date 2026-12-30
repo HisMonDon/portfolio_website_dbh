@@ -108,7 +108,7 @@ const watch = new IntersectionObserver((entries) => {
 }, { threshold: 0.25 })
 still.addEventListener('change', roll)
 
-const outside = (p: Project) => p.links.map((l) => el('a', { href: l.href, textContent: l.text }))
+const outside = (p: Project) => p.links.map((l) => el('a', { href: l.href, target: '_blank', rel: 'noopener', textContent: l.text }))
 
 function open(p: Project) {
   const { video, poster } = clip(p.id)
