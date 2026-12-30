@@ -1,6 +1,6 @@
 # Chenyu Lu
 
-> Portfolio of Chenyu Lu, a Grade 12 IB student in Ontario interested in software engineering, computer science, AI and machine learning. Also goes by Eric.
+> Portfolio of Chenyu Lu, a Grade 12 IB student in Ontario interested in software engineering and computer science. Also goes by Eric.
 
 The site is a single page: https://chenyu.lu/
 
