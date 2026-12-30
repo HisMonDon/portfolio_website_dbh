@@ -4,6 +4,7 @@ import { drop } from './drop'
 import { waterline } from './lines'
 import { wet } from './pictures'
 import { sea } from './sea'
+import { tube } from './tube'
 import { tank } from './water'
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -43,12 +44,14 @@ if (!water) document.querySelector('.tank')!.setAttribute('hidden', '')
 
 const lines = [...document.querySelectorAll<HTMLCanvasElement>('.heading canvas')].map(waterline)
 const pointer = drop()
+const marker = tube($<HTMLCanvasElement>('tube'))
 function paint() {
   const rgb = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)!.slice(0, 3).map(Number)
   water?.theme(rgb, root.dataset.theme === 'light')
   seas.forEach((s) => s?.theme(root.dataset.theme === 'light'))
   lines.forEach((draw) => draw())
   pointer?.theme()
+  marker.draw()
 }
 $('theme').addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
@@ -73,9 +76,13 @@ function place() {
   const at = end ? links.length - 1 : Math.max(0, sections.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight * 0.4))
   links.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
   const a = links[at]
-  $('marker').style.transform = phone.matches
-    ? `translateX(${a.offsetLeft + a.offsetWidth / 2}px)`
-    : `translateY(${a.offsetTop + a.offsetHeight / 2}px)`
+  if (phone.matches) {
+    $('marker').style.transform = `translateX(${a.offsetLeft + a.offsetWidth / 2}px)`
+    return
+  }
+  const middle = (link: HTMLElement) => link.offsetTop + link.offsetHeight / 2
+  marker.fit(middle(links[0]), middle(links[links.length - 1]))
+  marker.to(middle(a))
 }
 addEventListener('scroll', place, { passive: true })
 addEventListener('resize', place)
